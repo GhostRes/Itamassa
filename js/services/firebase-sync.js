@@ -5,7 +5,7 @@
   const tela = document.createElement('div');
   tela.id = 'login';
   tela.innerHTML =
-    '<div class="card"><h2>Controle de Perda de Massas</h2><p id="lmsg">Carregando…</p><div id="lcampos" hidden><label>E-mail<input type="email" id="lemail" autocomplete="username"></label><label>Senha<input type="password" id="lsenha" autocomplete="current-password"></label><button class="on" id="lentrar">Entrar</button></div></div>';
+    '<div class="card"><h2>Controle de Perda de Massas</h2><p id="lmsg">Carregando…</p></div>';
   document.body.appendChild(tela);
   const q = (s) => tela.querySelector(s),
     msg = (t) => (q('#lmsg').textContent = t),
@@ -18,7 +18,7 @@
     console.error('Firebase:', e);
     const m =
       e && e.code == 'permission-denied'
-        ? 'Usuário sem permissão. Cadastre o UID na coleção usuarios.'
+        ? 'Acesso negado. Publique o arquivo firestore.rules no console do Firebase.'
         : 'Falha no Firebase: ' + (e && (e.code || e.message));
     msg(m);
     tela.hidden = false;
@@ -125,39 +125,9 @@
   }
   function liga() {
     firebase.initializeApp(cfg);
-    const auth = firebase.auth();
     db = firebase.firestore();
     if (db.enablePersistence) db.enablePersistence().catch(() => {});
-    const entrar = () =>
-      auth
-        .signInWithEmailAndPassword(q('#lemail').value.trim(), q('#lsenha').value)
-        .catch(() => msg('E-mail ou senha inválidos.'));
-    q('#lentrar').onclick = entrar;
-    q('#lsenha').onkeydown = (e) => {
-      if (e.key == 'Enter') {
-        e.stopPropagation();
-        entrar();
-      }
-    };
-    auth.onAuthStateChanged((u) => {
-      if (u) {
-        q('#lcampos').hidden = true;
-        if (!document.getElementById('sair')) {
-          const s = document.createElement('button');
-          s.id = 'sair';
-          s.textContent = 'Sair';
-          s.onclick = () => auth.signOut().then(() => location.reload());
-          document.querySelector('header>div').appendChild(s);
-        }
-        inicia().catch(erro);
-      } else {
-        pronto = false;
-        parar.forEach((f) => f());
-        msg('Entre com seu e-mail e senha.');
-        q('#lcampos').hidden = false;
-        tela.hidden = false;
-      }
-    });
+    inicia().catch(erro);
   }
   if (window.firebase) liga();
   else {
@@ -170,7 +140,7 @@
         document.head.appendChild(s);
       });
     carrega('app')
-      .then(() => Promise.all([carrega('auth'), carrega('firestore')]))
+      .then(() => carrega('firestore'))
       .then(liga)
       .catch(() => msg('Sem conexão com o Firebase. Verifique a internet e recarregue.'));
   }
