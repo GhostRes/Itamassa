@@ -51,17 +51,3 @@ js/ux.js            navegação e usabilidade
 js/main.js          inicialização
 firestore.rules     regras do banco
 ```
-
-## Como configurar
-
-1. No console do Firebase, crie o **Firestore Database** com o ID `(default)`.
-2. Publique o conteúdo de `firestore.rules` na aba **Regras**.
-3. Confira os dados em `js/config/firebase-config.js`.
-4. Envie os arquivos para o GitHub e ative o **GitHub Pages**.
-5. Abra o sistema primeiro no aparelho que tem os dados mais atuais.
-
-## Limitações
-
-- **Sem login:** quem tiver o endereço pode ver, alterar e apagar os dados.
-- **Dados expostos:** os arquivos de `js/data/` ficam visíveis na página publicada.
-- **Edição simultânea:** em Subprodutos e Cadastros, vale a última gravação.
