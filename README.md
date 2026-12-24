@@ -1,6 +1,6 @@
-# Controle de Perda de Massas
+# Controle do PCP
 
-Sistema web para registrar a produção diária de pastel, pizza, pão, cremes e outros insumos, e acompanhar as perdas.
+Sistema web para registrar a produção diária do PCP
 
 ## O problema
 
