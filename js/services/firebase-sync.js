@@ -15,6 +15,7 @@
     pronto = false,
     parar = [];
   const erro = (e) => {
+    console.error('Firebase:', e);
     const m =
       e && e.code == 'permission-denied'
         ? 'Usuário sem permissão. Cadastre o UID na coleção usuarios.'
@@ -90,9 +91,18 @@
       }, erro),
     ];
   }
+  const AJUDA =
+    'O banco não respondeu. Confira no console do Firebase se o Firestore Database foi criado ' +
+    'com o ID (default), e desative bloqueadores de anúncio. Depois recarregue a página.';
+  function comLimite(promessa, ms) {
+    return new Promise((ok, falha) => {
+      const relogio = setTimeout(() => falha(new Error(AJUDA)), ms);
+      promessa.then(ok, falha).finally(() => clearTimeout(relogio));
+    });
+  }
   async function inicia() {
     msg('Sincronizando…');
-    const meta = await db.collection('dados').doc('meta').get();
+    const meta = await comLimite(db.collection('dados').doc('meta').get(), 15000);
     if (!meta.exists) {
       msg('Primeiro acesso: enviando os dados deste aparelho…');
       const lote = [
