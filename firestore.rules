@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function liberado() {
+      return request.auth != null &&
+        exists(/databases/$(database)/documents/usuarios/$(request.auth.uid));
+    }
+    match /mov/{id} { allow read, write: if liberado(); }
+    match /dados/{id} { allow read, write: if liberado(); }
+  }
+}
